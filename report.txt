@@ -1,0 +1,44 @@
+Report Questions (report.txt)
+
+Copy and paste these questions into report.txt and answer them:
+
+GROUP NUMBER: 0x4
+
+NAMES:
+1. SAAD AAQIL
+2. AYMEN BENBOUHIA 
+
+
+
+Q1: What QoS level did you use for temperature data? Why?
+A1: for temperature data we have used the QoS 1 because we need to recieve the data every 3 seconds at least once 
+ QoS 1 guarantees delivery but may allow duplicates  which is acceptable for temperature readings 
+
+
+Q2: What QoS level did you use for alerts? Why?
+A2: For alerts we used QoS 2 because alerts are critical and must be delivered exactly once This prevents both message loss and duplicate alerts
+
+
+Q3: In your Wireshark capture, find a PUBLISH packet with QoS 1.
+What packet number is it? (1772182924: Will message specified (15 bytes) (r1, q1).)
+What packet number contains the PUBACK?  (1772152493: Sending PUBACK to dashboard_group0x4 (m2, rc0))
+
+
+Q4: Look at the CONNECT packet from a sensor. What is the LWT topic and message?
+
+Topic: New connection from ::1:60883 on port 1883.
+Message: New client connected from ::1:60883 as sensor_B_group0x4 (p4, c1, k60).
+
+
+Q5: What happens to the LWT if the sensor disconnects normally (Ctrl+C)?
+A5: Sensor B: Normal shutdown , and we can see also the alert in the dashboard 
+
+
+Q6: Why does the vent status appear immediately when you restart the logger?
+A6: The vent status appears immediately because the message was
+published with the retain flag set the broker stores the last retained message and automatically sends it to new subscribers when they connect.
+
+
+Q7: If this system had 10,000 sensors instead of 2, what would fail first?
+A7: he first likely failure points would be broker performance (CPU and memory) network bandwidth limitations and message processing
+handling thousands of connections and frequent QoS acknowledgments would significantly increase system load
